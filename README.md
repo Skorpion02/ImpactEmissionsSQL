@@ -1,5 +1,7 @@
 # ImpactEmissionsSQL
 
+> MySQL analysis of 2020–2023 Madrid air-quality records: merging, cleaning and monthly trends with window functions.
+
 [![License](https://img.shields.io/github/license/Skorpion02/ImpactEmissionsSQL?color=blue)](LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/Skorpion02/ImpactEmissionsSQL?logo=github)](https://github.com/Skorpion02/ImpactEmissionsSQL/commits/main)
 [![Open Issues](https://img.shields.io/github/issues/Skorpion02/ImpactEmissionsSQL?color=yellow)](https://github.com/Skorpion02/ImpactEmissionsSQL/issues)
@@ -10,7 +12,7 @@
 
 ## 🌍 Project Overview
 
-**ImpactEmissionsSQL** is a project designed to analyze and evaluate the environmental impact of emissions using SQL-based data processing. This repository provides tools, scripts, and documentation for assessing emissions data and supporting sustainability efforts.
+**ImpactEmissionsSQL** is a project designed to analyze emissions data using SQL (MySQL) on 2020–2023 air-quality data from 24 Madrid monitoring stations.
 
 ---
 
@@ -28,11 +30,9 @@
 
 ## ✨ Features
 
-- Efficient SQL scripts for emissions data processing.
-- Modular, readable and easy-to-extend codebase.
-- Ready-to-use queries for calculating environmental impact.
-- Extensible for new datasets and data sources.
-- Supports data import/export for further analysis.
+- Combines four yearly datasets into one table.
+- Descriptive stats per pollutant and station (min, max, avg, stddev).
+- Monthly/quarterly averages, annual rankings and running averages with window functions (RANK, LAG/LEAD, FIRST_VALUE).
 
 ---
 
@@ -40,19 +40,19 @@
 
 1. **Clone the repository**
     ```bash
-    git clone https://github.com/Skorpion02/ImpactoEmisionesSQL.git
+    git clone https://github.com/Skorpion02/ImpactEmissionsSQL.git
     cd ImpactEmissionsSQL
     ```
 
 2. **Set up your SQL environment**
-    - Use any compatible SQL server (MySQL, PostgreSQL, or similar).
-    - Import the provided SQL scripts into your database.
+    - Use MySQL 8+ (window functions required).
+    - Import each `emisionesYYYY.csv` as a table `emisionesYYYY`, then run `emisiones.sql`.
 
 ---
 
 ## 🛠️ Usage
 
-- Run the SQL scripts provided in the `/scripts` directory to process your emissions data.
+- Run `emisiones.sql` to build `emisiones_total` and answer the 15 analysis questions.
 - Customize queries for your specific dataset as needed.
 
 ---
@@ -60,9 +60,10 @@
 ## 📁 Project Structure
 
 ```
-ImpactoEmisionesSQL/
+ImpactEmissionsSQL/
 ├── emisiones.sql
 ├── emisiones2020.csv, emisiones2021.csv, emisiones2022.csv, emisiones2023.csv
+├── Emisiones.pdf   # Assignment brief (15 questions)
 └── README.md 
 ```
 
