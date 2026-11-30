@@ -11,6 +11,7 @@ SELECT * FROM emisiones2020
 where 1=0;
 
 -- . Insertar los datos de las tablas de los años 2020, 2021, 2022 y 2023 en la tabla total.
+insert into emisiones_total select * from emisiones2020;
 insert into emisiones_total select * from emisiones2021;
 insert into emisiones_total select * from emisiones2022;
 insert into emisiones_total select * from emisiones2023;
